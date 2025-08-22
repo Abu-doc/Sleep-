@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>For Ana 💜</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="page warm">
+  <main class="wrap">
+    <div class="glow"></div>
+    <div class="fireflies" id="fireflies"></div>
+
+    <section class="card warm-card">
+      <h1>For you, Ana 💜</h1>
+
+      <div id="lines" class="lines">
+        <!-- Replace these with your own words; they reveal one by one -->
+        <p>Ana, when your social power runs out, I’ll be your quiet.</p>
+        <p>You don’t have to shine for me. Just breathe.</p>
+        <p>Even your silence is beautiful love to me.</p>
+        <p>Sleep knowing I’m holding you close, mi cielo. mwahh Love you!</p>
+      </div>
+
+      <div class="controls">
+        <!-- Add your mp3 file to the folder and update the src -->
+        <audio id="song" preload="auto">
+          <source src="eyess.mp3" type="audio/mpeg" />
+        </audio>
+        <button id="playBtn" class="btn solid">play song 🎵</button>
+        <button id="replayBtn" class="btn ghost">replay lines ↺</button>
+      </div>
+
+      <p class="tiny warm-note">p.s. long-press anywhere for a burst of hearts</p>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+  <script>
+    makeFireflies(document.getElementById('fireflies'), 24);
+    setupWarmPage({
+      lineDelay: 1400,     // ms between lines
+      songId: 'song',
+      playBtnId: 'playBtn',
+      replayBtnId: 'replayBtn',
+      linesContainerId: 'lines'
+    });
+  </script>
+</body>
+</html>

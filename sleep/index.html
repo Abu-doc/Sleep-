@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Good Night, Ana 💙</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="page night">
+
+    
+  <main class="wrap">
+    <div class="sky" id="sky"></div>
+
+    <section class="card">
+      <div class="bear-wrap">
+        <!-- Simple SVG bear with animated arms -->
+        <svg class="bear" viewBox="0 0 220 220" aria-label="Bear sending a hug">
+          <!-- ears -->
+          <circle cx="60" cy="60" r="22" class="bear-fur"/>
+          <circle cx="160" cy="60" r="22" class="bear-fur"/>
+          <!-- head -->
+          <circle cx="110" cy="100" r="60" class="bear-fur"/>
+          <!-- face -->
+          <circle cx="110" cy="110" r="28" class="bear-muzzle"/>
+          <circle cx="92" cy="95" r="6" class="bear-eye"/>
+          <circle cx="128" cy="95" r="6" class="bear-eye"/>
+          <circle cx="110" cy="118" r="6" class="bear-nose"/>
+          <path d="M103,128 q7,8 14,0" class="bear-mouth"/>
+          <!-- body -->
+          <ellipse cx="110" cy="175" rx="55" ry="40" class="bear-fur"/>
+          <!-- arms (animated on hug) -->
+          <g id="arm-left" class="bear-arm">
+            <path d="M60,150 q-30,5 -35,25 q-3,12 8,18 q12,7 24,-3 q15,-12 13,-40" class="bear-fur" />
+          </g>
+          <g id="arm-right" class="bear-arm">
+            <path d="M160,150 q30,5 35,25 q3,12 -8,18 q-12,7 -24,-3 q-15,-12 -13,-40" class="bear-fur" />
+          </g>
+          <!-- heart that appears on hug -->
+          <g id="hug-heart" opacity="0">
+            <path d="M110 150 
+                     c -16 -18 -44 -4 -36 18 
+                     c 6 16 36 30 36 30 
+                     c 0 0 30 -14 36 -30 
+                     c 8 -22 -20 -36 -36 -18z" class="heart-shape"/>
+          </g>
+        </svg>
+      </div>
+
+      <h1>Good night, Ana 💙</h1>
+      <p class="lede">
+        I know the night can feel heavy. You’re not alone—let me hold you in my arms.
+      </p>
+
+      <div class="cta-row">
+        <button id="hugBtn" class="btn ghost">send a hug 🤍</button>
+        <a href="warm.html" class="btn solid">one more thing before you sleep…</a>
+      </div>
+      <p class="tiny">no replies needed. just rest.</p>
+    </section>
+    <div id="bigHeart">❤️</div>
+
+  </main>
+
+  <script src="script.js"></script>
+  <script>
+    // stars & hug interactions
+    makeStars(document.getElementById('sky'), 70);
+    setupHug();
+  </script>
+</body>
+</html>

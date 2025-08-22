@@ -1,0 +1,188 @@
+:root{
+  --night-1:#0d1b2a; --night-2:#1b263b; --night-3:#415a77;
+  --warm-1:#ff9a9e; --warm-2:#fad0c4; --warm-3:#fbc687;
+  --ink:#ffffff; --ink-warm:#2b1c1c; --card:rgba(255,255,255,.12);
+  --card-warm:rgba(255,255,255,.65);
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color: transparent;}
+html,body{height:100%;}
+body{
+  margin:0; font-family:Poppins,system-ui,Arial,sans-serif; 
+  -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+}
+.page{
+  min-height:100svh; display:flex; align-items:center; justify-content:center;
+  overflow:hidden; position:relative;
+}
+.wrap{width:min(92vw,780px); padding:20px; position:relative;}
+/* NIGHT THEME */
+.night{background:linear-gradient(180deg,var(--night-1),var(--night-2),var(--night-3)); color:var(--ink);}
+.sky{position:absolute; inset:0; z-index:0; pointer-events:none;}
+.card{
+  position:relative; z-index:1; background:var(--card);
+  backdrop-filter: blur(8px); border-radius:22px; padding:22px; 
+  box-shadow:0 10px 30px rgba(0,0,0,.35); text-align:center;
+}
+.bear-wrap{display:flex; justify-content:center; margin:8px 0 10px;}
+.bear{width:min(62vw,220px); height:auto;}
+.bear-fur{fill:#8b6b4a;}
+.bear-muzzle{fill:#f0e0d0;}
+.bear-eye{fill:#1b1b1b;}
+.bear-nose{fill:#2e2e2e;}
+.bear-mouth{fill:none; stroke:#2e2e2e; stroke-width:3; stroke-linecap:round;}
+.bear-arm path{transform-origin:110px 150px;}
+/* arm rest */
+#arm-left path{transform: rotate(0deg);}
+#arm-right path{transform: rotate(0deg);}
+.hugging #arm-left path{animation:armLeft 0.9s ease forwards;}
+.hugging #arm-right path{animation:armRight 0.9s ease forwards;}
+@keyframes armLeft{to{transform: rotate(25deg);}}
+@keyframes armRight{to{transform: rotate(-25deg);}}
+.heart-shape{fill:#ff7aa2;}
+.hugging #hug-heart{animation:hugHeart 1s ease forwards 0.4s;}
+@keyframes hugHeart{to{opacity:1;}}
+
+/* WARM THEME */
+.warm{
+  background: radial-gradient(1200px 600px at 50% -10%, #fff6e6 0%, transparent 60%),
+              linear-gradient(180deg,var(--warm-1),var(--warm-2),var(--warm-3));
+  color:var(--ink-warm);
+}
+.glow{
+  position:absolute; inset:-20%; background:radial-gradient(40% 30% at 50% 20%, rgba(255,255,255,.55), transparent 60%);
+  filter: blur(30px); z-index:0; pointer-events:none;
+}
+.warm-card{
+  background:var(--card-warm);
+}
+
+/* TYPO */
+h1{font-size: clamp(26px, 7vw, 40px); margin:6px 0 8px;}
+.lede{font-size: clamp(15px, 4.2vw, 18px); opacity:.95; margin:8px 0 16px;}
+.tiny{font-size:12px; opacity:.8; margin:10px 0 0;}
+.lines p{
+  opacity:1; transform:none;
+  font-size:clamp(16px, 4.8vw, 22px); margin:12px 0;
+}
+
+/* Floating emojis (stars/hearts) dropping like rain */
+.float {
+  position: absolute;
+  top: -40px;
+  font-size: 20px;
+  opacity: 0.9;
+  animation: drop linear forwards;
+  pointer-events: none;
+}
+
+@keyframes drop {
+  from {
+    transform: translateY(-40px);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(110vh);
+    opacity: 0;
+  }
+}
+
+
+/* BUTTONS */
+.btn{
+  display:inline-block; border:none; border-radius:26px; padding:12px 18px;
+  font-weight:700; text-decoration:none; cursor:pointer; transition:transform .15s ease, filter .2s ease, opacity .2s ease;
+  user-select:none;
+}
+.btn:active{transform:scale(.98);}
+.btn.solid{background:#fff; color:#2e004f; box-shadow:0 6px 18px rgba(0,0,0,.15);}
+.btn.ghost{background:rgba(255,255,255,.2); color:#fff; border:1px solid rgba(255,255,255,.35);}
+.warm .btn.ghost{color:#2b1c1c; border-color:rgba(0,0,0,.2); background:rgba(255,255,255,.35);}
+.controls{display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:12px;}
+.cta-row{display:flex; gap:10px; justify-content:center; flex-wrap:wrap;}
+
+/* STAR & FIREFLY PARTICLES */
+.star, .fly{
+  position:absolute; border-radius:50%; pointer-events:none;
+  filter: drop-shadow(0 0 6px rgba(255,255,255,.6));
+}
+.star{background:#fff; opacity:.9; width:2px; height:2px; animation: twinkle 2.3s ease-in-out infinite;}
+@keyframes twinkle{50%{opacity:.35; transform:scale(.7);}}
+
+/* Fireflies gently wandering */
+.fly{background:#fff; width:5px; height:5px; opacity:.8; animation: wander 8s ease-in-out infinite;}
+@keyframes wander{
+  0%{transform:translate(0,0);}
+  50%{transform:translate(var(--dx,20px), var(--dy,-20px));}
+  100%{transform:translate(0,0);}
+}
+
+/* HEART BURSTS */
+.burst{
+  position:fixed; font-size:18px; animation: rise 1.2s ease forwards; pointer-events:none;
+}
+@keyframes rise{
+  to{transform:translateY(-60px) scale(1.3); opacity:0;}
+}
+
+/* SAFE AREAS */
+@supports (padding: max(0px)) {
+  .wrap{padding-bottom: max(20px, env(safe-area-inset-bottom)); padding-top: max(20px, env(safe-area-inset-top));}
+}
+
+/* ACCESSIBILITY */
+@media (prefers-reduced-motion: reduce){
+  .star,.fly,.burst,.bear-arm path,#arm-left path,#arm-right path,#hug-heart{animation:none !important;}
+}
+
+/* BIG CENTER HEART */
+#bigHeart {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0);
+  font-size: 7rem;
+  opacity: 0;
+  color: #ff7aa2;
+  text-shadow: 0 0 25px rgba(255, 122, 162, 0.8);
+  transition: transform 0.6s ease, opacity 0.6s ease;
+  z-index: 10;
+  pointer-events: none;
+}
+#bigHeart.show {
+  transform: translate(-50%, -50%) scale(1);
+  opacity: 1;
+}
+
+.big-heart {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    font-size: 6rem;
+    animation: popUp 1s ease forwards, fadeOut 1s ease 2s forwards;
+    z-index: 9999;
+}
+
+@keyframes popUp {
+    to {
+        transform: translate(-50%, -50%) scale(1.3);
+    }
+}
+
+@keyframes fadeOut {
+    to {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.5);
+    }
+}
+
+.heart {
+  position: absolute;
+  top: -40px;
+  font-size: 20px;
+  opacity: 0.9;
+  animation: drop linear forwards;
+  pointer-events: none;
+}
+
+
